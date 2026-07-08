@@ -1,0 +1,183 @@
+<!DOCTYPE html>
+<html lang="en" data-theme="dark">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Brendan Biddell — The Q&A</title>
+<meta name="description" content="The questions people actually ask Brendan Biddell — answered honestly, no corporate speak.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Space+Grotesk:wght@400;500;600;700&family=Inter:wght@400;500;600&display=swap" rel="stylesheet">
+<style>
+:root{
+  --bg:#05070d;--bg-nav:rgba(5,7,13,.7);--text:#f2f4f8;--muted:#98a2b3;
+  --card:rgba(255,255,255,.04);--border:rgba(255,255,255,.09);--border-soft:rgba(255,255,255,.06);
+  --a1:#5eead4;--a2:#818cf8;--a3:#f472b6;--btn-text:#05070d;
+  --grid-line:rgba(255,255,255,.028);--orb-o:.55;--shadow:0 20px 60px rgba(0,0,0,.35);
+}
+html[data-theme="light"]{
+  --bg:#eef0f4;--bg-nav:rgba(255,255,255,.82);--text:#0b0e13;--muted:#4b5563;
+  --card:#ffffff;--border:rgba(11,14,19,.12);--border-soft:rgba(11,14,19,.08);
+  --a1:#0d9488;--a2:#5b5bd6;--a3:#d6336c;--btn-text:#ffffff;
+  --grid-line:rgba(11,14,19,.06);--orb-o:.5;--shadow:0 16px 44px rgba(11,14,19,.10);
+}
+*{margin:0;padding:0;box-sizing:border-box}
+html{scroll-behavior:smooth}
+body{background:var(--bg);color:var(--text);font-family:'Inter',system-ui,sans-serif;line-height:1.7;overflow-x:hidden;transition:background .4s,color .4s}
+::selection{background:var(--a1);color:var(--btn-text)}
+h1,h2,h3{font-family:'Space Grotesk',sans-serif}
+.grad{background:linear-gradient(94deg,var(--a1) 0%,var(--a2) 55%,var(--a3) 100%);-webkit-background-clip:text;background-clip:text;color:transparent}
+::view-transition-old(root),::view-transition-new(root){animation:none;mix-blend-mode:normal}
+
+.bg-grid{position:fixed;inset:0;z-index:-2;
+  background-image:linear-gradient(var(--grid-line) 1px,transparent 1px),linear-gradient(90deg,var(--grid-line) 1px,transparent 1px);
+  background-size:56px 56px;mask-image:radial-gradient(ellipse 90% 70% at 50% 0%,#000 40%,transparent 100%)}
+.orb{position:fixed;border-radius:50%;filter:blur(130px);z-index:-1;opacity:var(--orb-o);pointer-events:none}
+.orb1{width:520px;height:520px;background:color-mix(in srgb,var(--a2) 26%,transparent);top:-180px;right:-140px;animation:drift 18s ease-in-out infinite alternate}
+.orb2{width:440px;height:440px;background:color-mix(in srgb,var(--a1) 18%,transparent);bottom:-160px;left:-180px;animation:drift 24s ease-in-out infinite alternate-reverse}
+@keyframes drift{to{transform:translate(46px,34px) scale(1.08)}}
+
+nav{position:fixed;top:0;left:0;right:0;z-index:100;display:flex;align-items:center;justify-content:space-between;
+  padding:15px clamp(20px,5vw,64px);background:var(--bg-nav);backdrop-filter:blur(18px);border-bottom:1px solid var(--border-soft)}
+.logo{font-family:'Space Grotesk';font-weight:700;font-size:18px;text-decoration:none;color:var(--text)}
+.logo span{color:var(--a1)}
+.nav-links{display:flex;gap:20px;align-items:center}
+.nav-links a{color:var(--muted);text-decoration:none;font-size:14px;font-weight:500;transition:color .2s}
+.nav-links a:hover{color:var(--text)}
+#themeToggle{display:flex;align-items:center;gap:8px;padding:8px 16px;border-radius:999px;border:1.5px solid var(--a1);
+  background:var(--card);color:var(--text);cursor:pointer;font-family:'Space Grotesk';font-weight:600;font-size:13px;
+  transition:transform .3s,box-shadow .3s}
+#themeToggle:hover{transform:translateY(-1px);box-shadow:0 6px 20px color-mix(in srgb,var(--a1) 35%,transparent)}
+#themeToggle svg{width:16px;height:16px;fill:none;stroke:var(--a1);stroke-width:1.8;stroke-linecap:round}
+html[data-theme="dark"] .sun{display:block}html[data-theme="dark"] .moon{display:none}
+html[data-theme="light"] .sun{display:none}html[data-theme="light"] .moon{display:block}
+#themeToggle .t-label::after{content:'Light mode'}
+html[data-theme="light"] #themeToggle .t-label::after{content:'Dark mode'}
+@media(max-width:520px){#themeToggle .t-label{display:none}}
+
+main{max-width:880px;margin:0 auto;padding:150px clamp(20px,5vw,48px) 60px}
+.eyebrow{display:inline-flex;align-items:center;gap:10px;font-size:13px;letter-spacing:.18em;text-transform:uppercase;
+  font-weight:600;margin-bottom:22px;color:var(--a1)}
+.eyebrow::before{content:'';width:34px;height:1px;background:linear-gradient(90deg,var(--a1),var(--a2))}
+h1{font-size:clamp(36px,6vw,64px);font-weight:700;line-height:1.05;letter-spacing:-.02em;margin-bottom:20px}
+.intro{color:var(--muted);font-size:18px;max-width:640px;margin-bottom:64px}
+
+.qa{background:var(--card);border:1px solid var(--border);border-radius:26px;padding:clamp(28px,4vw,48px);
+  margin-bottom:32px;position:relative;overflow:hidden;box-shadow:var(--shadow);
+  opacity:0;transform:translateY(34px);transition:opacity .8s cubic-bezier(.22,1,.36,1),transform .8s cubic-bezier(.22,1,.36,1)}
+.qa.on{opacity:1;transform:none}
+.qa::after{content:'';position:absolute;top:0;left:0;width:45%;height:2px;background:linear-gradient(90deg,var(--qc),transparent)}
+.q-num{font-family:'Space Grotesk';font-weight:700;font-size:14px;letter-spacing:.22em;color:var(--qc);margin-bottom:14px}
+.qa h2{font-size:clamp(21px,2.8vw,28px);font-weight:700;letter-spacing:-.01em;line-height:1.25;margin-bottom:24px}
+.qa p{color:var(--text);opacity:.84;font-size:16px;margin-bottom:18px}
+.qa p:last-child{margin-bottom:0}
+.pull{border-left:3px solid var(--qc);padding:4px 0 4px 20px;margin:26px 0;
+  font-family:'Space Grotesk';font-size:19px;font-weight:600;line-height:1.45;color:var(--text);opacity:1!important}
+
+.cta{
+  text-align:center;margin-top:64px;padding:clamp(30px,5vw,56px);border-radius:28px;
+  background:linear-gradient(160deg,color-mix(in srgb,var(--a1) 7%,transparent),color-mix(in srgb,var(--a2) 8%,transparent));
+  border:1px solid color-mix(in srgb,var(--a1) 22%,var(--border));
+}
+.cta h2{font-size:clamp(26px,4vw,40px);font-weight:700;letter-spacing:-.02em;margin-bottom:14px}
+.cta p{color:var(--muted);margin-bottom:28px}
+.btn{display:inline-flex;align-items:center;gap:10px;padding:14px 28px;border-radius:999px;font-weight:600;font-size:15px;
+  text-decoration:none;font-family:'Space Grotesk';transition:transform .25s,box-shadow .25s;margin:0 6px 10px}
+.btn-primary{background:linear-gradient(94deg,var(--a1),var(--a2));color:var(--btn-text)}
+.btn-primary:hover{transform:translateY(-2px);box-shadow:0 10px 34px color-mix(in srgb,var(--a2) 50%,transparent)}
+.btn-ghost{border:1px solid var(--border);color:var(--text)}
+.btn-ghost:hover{border-color:var(--a1);color:var(--a1);transform:translateY(-2px)}
+
+footer{border-top:1px solid var(--border-soft);padding:26px clamp(20px,5vw,64px);margin-top:60px;
+  display:flex;justify-content:space-between;gap:12px;flex-wrap:wrap;color:var(--muted);font-size:13px}
+@media(prefers-reduced-motion:reduce){*,*::before,*::after{animation:none!important;transition:none!important}.qa{opacity:1;transform:none}}
+</style>
+</head>
+<body>
+<div class="bg-grid"></div>
+<div class="orb orb1"></div><div class="orb orb2"></div>
+
+<nav>
+  <a class="logo" href="index.html">BB<span>.</span></a>
+  <div class="nav-links">
+    <a href="index.html">Portfolio</a>
+    <a href="resume.html">Resume</a>
+    <button id="themeToggle" aria-label="Toggle light and dark mode">
+      <svg class="sun" viewBox="0 0 24 24"><circle cx="12" cy="12" r="4.4"/><path d="M12 2.5v2.4M12 19.1v2.4M2.5 12h2.4M19.1 12h2.4M4.8 4.8l1.7 1.7M17.5 17.5l1.7 1.7M4.8 19.2l1.7-1.7M17.5 6.5l1.7-1.7"/></svg>
+      <svg class="moon" viewBox="0 0 24 24"><path d="M20.3 14.6A8.5 8.5 0 0 1 9.4 3.7a8.5 8.5 0 1 0 10.9 10.9z"/></svg>
+      <span class="t-label"></span>
+    </button>
+  </div>
+</nav>
+
+<main>
+  <div class="eyebrow">Brendan Biddell — No Corporate Speak</div>
+  <h1>The <span class="grad">Q&amp;A.</span></h1>
+  <p class="intro">The questions people actually ask — answered honestly. No buzzwords, no "synergies", no third-person bio written by me pretending it wasn't.</p>
+
+  <div class="qa" style="--qc:#5eead4">
+    <div class="q-num">QUESTION 01</div>
+    <h2>So, what do you actually do?</h2>
+    <p>I build brands and experiences people queue up for. Literally, in some cases — Halloscream and Winterfest at Luna Park Sydney sold out three years running each.</p>
+    <p class="pull">Marketing has never been about advertising for me. It's about shaping perception, creating emotion and influencing behaviour.</p>
+    <p>Long before someone walks through a door, books a ticket or joins a membership, marketing has already started shaping their experience. That's the part I obsess over — the full journey, not just the campaign.</p>
+    <p>In practice that means everything from concept and commercial strategy to creative direction, pricing, martech and the integrated campaigns that pull it all together.</p>
+  </div>
+
+  <div class="qa" style="--qc:#818cf8">
+    <div class="q-num">QUESTION 02</div>
+    <h2>What's the work you're proudest of?</h2>
+    <p>Halloscream — because it started as a blank page and became Sydney's largest Halloween event. There's nothing like inventing something from zero and watching a city adopt it as tradition.</p>
+    <p>Launching Lionsgate Entertainment World in China is a close second: the world's first vertical theme park, multiple markets and languages, and opening attendance 300% above target.</p>
+    <p class="pull">The best projects are always the ones where marketing builds something bigger than a campaign.</p>
+    <p>Honourable mention: Midden by Mark Olive at the Sydney Opera House — a 300% revenue uplift, and proof that the playbook works in hospitality just as well as entertainment.</p>
+  </div>
+
+  <div class="qa" style="--qc:#f472b6">
+    <div class="q-num">QUESTION 03</div>
+    <h2>What are you like to work with?</h2>
+    <p>Direct, curious and allergic to "that's how we've always done it." I've scaled a marketing team from 2 to 7, led multinational teams across three markets, and worked with everyone from Leo Burnett to local influencers.</p>
+    <p class="pull">Once something is working well, my instinct is to ask how it can be better.</p>
+    <p>I care about raising standards without burning people out — clear goals, honest feedback, and celebrating loudly when the work lands. The teams I've built have stuck around, which I take as the real performance review.</p>
+  </div>
+
+  <div class="qa" style="--qc:#fbbf24">
+    <div class="q-num">QUESTION 04</div>
+    <h2>And when you're not working?</h2>
+    <p>At the gym, most days. If not there, walking or hiking — anywhere with a trail and no reception is ideal.</p>
+    <p>I've also studied in San Francisco and Shanghai, launched brands across Asia, and can order dinner in Mandarin with about 80% accuracy. The other 20% keeps things interesting.</p>
+    <p class="pull">Build things people can see, experience and remember. That applies to careers, campaigns and weekends.</p>
+  </div>
+
+  <div class="cta">
+    <h2>See the work behind the words.</h2>
+    <p>Luna Park Sydney, Lionsgate Entertainment World, Doltone House and more — campaign videos included.</p>
+    <a class="btn btn-primary" href="index.html">View portfolio →</a>
+    <a class="btn btn-ghost" href="resume.html">View resume</a>
+    <a class="btn btn-ghost" href="mailto:brendanbiddell@gmail.com">brendanbiddell@gmail.com</a>
+  </div>
+</main>
+
+<footer>
+  <div>© 2026 Brendan Biddell</div>
+  <div>Marketing that moves people</div>
+</footer>
+
+<script>
+const root=document.documentElement;
+root.dataset.theme=localStorage.getItem('theme')||'dark';
+document.getElementById('themeToggle').addEventListener('click',e=>{
+  const next=root.dataset.theme==='dark'?'light':'dark';
+  const apply=()=>{root.dataset.theme=next;localStorage.setItem('theme',next);};
+  if(!document.startViewTransition){apply();return;}
+  const x=e.clientX||innerWidth-40,y=e.clientY||30;
+  const r=Math.hypot(Math.max(x,innerWidth-x),Math.max(y,innerHeight-y));
+  document.startViewTransition(apply).ready.then(()=>{
+    root.animate({clipPath:[`circle(0px at ${x}px ${y}px)`,`circle(${r}px at ${x}px ${y}px)`]},
+      {duration:650,easing:'cubic-bezier(.4,0,.2,1)',pseudoElement:'::view-transition-new(root)'});
+  });
+});
+const io=new IntersectionObserver(es=>es.forEach(e=>{if(e.isIntersecting){e.target.classList.add('on');io.unobserve(e.target)}}),{threshold:.08});
+document.querySelectorAll('.qa').forEach(el=>io.observe(el));
+</script>
+</body>
+</html>

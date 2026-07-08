@@ -1,0 +1,302 @@
+<!DOCTYPE html>
+<html lang="en" data-theme="dark">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Brendan Biddell — Resume</title>
+<meta name="description" content="Resume of Brendan Biddell — senior marketing leader across hospitality, entertainment, tourism and digital media.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Space+Grotesk:wght@400;500;600;700&family=Inter:wght@400;500;600&display=swap" rel="stylesheet">
+<style>
+:root{
+  --bg:#05070d;--bg-nav:rgba(5,7,13,.7);--text:#f2f4f8;--muted:#98a2b3;
+  --card:rgba(255,255,255,.04);--border:rgba(255,255,255,.09);--border-soft:rgba(255,255,255,.06);
+  --a1:#5eead4;--a2:#818cf8;--a3:#f472b6;--btn-text:#05070d;
+  --grid-line:rgba(255,255,255,.028);--orb-o:.55;--shadow:0 20px 60px rgba(0,0,0,.35);
+}
+html[data-theme="light"]{
+  --bg:#eef0f4;--bg-nav:rgba(255,255,255,.82);--text:#0b0e13;--muted:#4b5563;
+  --card:#ffffff;--border:rgba(11,14,19,.12);--border-soft:rgba(11,14,19,.08);
+  --a1:#0d9488;--a2:#5b5bd6;--a3:#d6336c;--btn-text:#ffffff;
+  --grid-line:rgba(11,14,19,.06);--orb-o:.5;--shadow:0 16px 44px rgba(11,14,19,.10);
+}
+*{margin:0;padding:0;box-sizing:border-box}
+html{scroll-behavior:smooth}
+body{background:var(--bg);color:var(--text);font-family:'Inter',system-ui,sans-serif;line-height:1.65;overflow-x:hidden;transition:background .4s,color .4s}
+::selection{background:var(--a1);color:var(--btn-text)}
+h1,h2,h3{font-family:'Space Grotesk',sans-serif}
+.grad{background:linear-gradient(94deg,var(--a1) 0%,var(--a2) 55%,var(--a3) 100%);-webkit-background-clip:text;background-clip:text;color:transparent}
+::view-transition-old(root),::view-transition-new(root){animation:none;mix-blend-mode:normal}
+
+.bg-grid{position:fixed;inset:0;z-index:-2;
+  background-image:linear-gradient(var(--grid-line) 1px,transparent 1px),linear-gradient(90deg,var(--grid-line) 1px,transparent 1px);
+  background-size:56px 56px;mask-image:radial-gradient(ellipse 90% 70% at 50% 0%,#000 40%,transparent 100%)}
+.orb{position:fixed;border-radius:50%;filter:blur(130px);z-index:-1;opacity:var(--orb-o);pointer-events:none}
+.orb1{width:520px;height:520px;background:color-mix(in srgb,var(--a2) 26%,transparent);top:-180px;right:-140px;animation:drift 18s ease-in-out infinite alternate}
+.orb2{width:440px;height:440px;background:color-mix(in srgb,var(--a1) 18%,transparent);bottom:-160px;left:-180px;animation:drift 24s ease-in-out infinite alternate-reverse}
+@keyframes drift{to{transform:translate(46px,34px) scale(1.08)}}
+
+nav{position:fixed;top:0;left:0;right:0;z-index:100;display:flex;align-items:center;justify-content:space-between;
+  padding:15px clamp(20px,5vw,64px);background:var(--bg-nav);backdrop-filter:blur(18px);border-bottom:1px solid var(--border-soft)}
+.logo{font-family:'Space Grotesk';font-weight:700;font-size:18px;text-decoration:none;color:var(--text)}
+.logo span{color:var(--a1)}
+.nav-links{display:flex;gap:20px;align-items:center}
+.nav-links a{color:var(--muted);text-decoration:none;font-size:14px;font-weight:500;transition:color .2s}
+.nav-links a:hover{color:var(--text)}
+#themeToggle{display:flex;align-items:center;gap:8px;padding:8px 16px;border-radius:999px;border:1.5px solid var(--a1);
+  background:var(--card);color:var(--text);cursor:pointer;font-family:'Space Grotesk';font-weight:600;font-size:13px;
+  transition:transform .3s,box-shadow .3s}
+#themeToggle:hover{transform:translateY(-1px);box-shadow:0 6px 20px color-mix(in srgb,var(--a1) 35%,transparent)}
+#themeToggle svg{width:16px;height:16px;fill:none;stroke:var(--a1);stroke-width:1.8;stroke-linecap:round}
+html[data-theme="dark"] .sun{display:block}html[data-theme="dark"] .moon{display:none}
+html[data-theme="light"] .sun{display:none}html[data-theme="light"] .moon{display:block}
+#themeToggle .t-label::after{content:'Light mode'}
+html[data-theme="light"] #themeToggle .t-label::after{content:'Dark mode'}
+@media(max-width:640px){#themeToggle .t-label{display:none}.nav-links{gap:14px}}
+
+main{max-width:960px;margin:0 auto;padding:150px clamp(20px,5vw,48px) 60px}
+.eyebrow{display:inline-flex;align-items:center;gap:10px;font-size:13px;letter-spacing:.18em;text-transform:uppercase;
+  font-weight:600;margin-bottom:22px;color:var(--a1)}
+.eyebrow::before{content:'';width:34px;height:1px;background:linear-gradient(90deg,var(--a1),var(--a2))}
+h1{font-size:clamp(36px,6vw,64px);font-weight:700;line-height:1.05;letter-spacing:-.02em;margin-bottom:20px}
+.intro{color:var(--muted);font-size:17px;max-width:700px;margin-bottom:34px}
+.btn{display:inline-flex;align-items:center;gap:10px;padding:13px 26px;border-radius:999px;font-weight:600;font-size:15px;
+  text-decoration:none;font-family:'Space Grotesk';transition:transform .25s,box-shadow .25s;margin:0 10px 10px 0}
+.btn-primary{background:linear-gradient(94deg,var(--a1),var(--a2));color:var(--btn-text)}
+.btn-primary:hover{transform:translateY(-2px);box-shadow:0 10px 34px color-mix(in srgb,var(--a2) 50%,transparent)}
+.btn-ghost{border:1px solid var(--border);color:var(--text)}
+.btn-ghost:hover{border-color:var(--a1);color:var(--a1);transform:translateY(-2px)}
+
+.stats{display:grid;grid-template-columns:repeat(auto-fit,minmax(160px,1fr));gap:14px;margin:44px 0 70px}
+.stat{background:var(--card);border:1px solid var(--border);border-radius:20px;padding:22px;position:relative;overflow:hidden;box-shadow:var(--shadow)}
+.stat::after{content:'';position:absolute;top:0;left:0;right:0;height:2px;background:linear-gradient(90deg,var(--a1),var(--a2),transparent);opacity:.8}
+.stat .num{font-family:'Space Grotesk';font-size:clamp(26px,3vw,36px);font-weight:700;
+  background:linear-gradient(94deg,var(--a1),var(--a2));-webkit-background-clip:text;background-clip:text;color:transparent}
+.stat .lbl{font-size:12.5px;color:var(--muted);margin-top:4px}
+
+h2.sec{font-size:clamp(24px,3.6vw,36px);font-weight:700;letter-spacing:-.02em;margin:70px 0 34px}
+
+/* timeline */
+.timeline{position:relative;padding-left:30px}
+.timeline::before{content:'';position:absolute;left:6px;top:8px;bottom:8px;width:2px;
+  background:linear-gradient(180deg,var(--a1),var(--a2),var(--a3))}
+.role{position:relative;background:var(--card);border:1px solid var(--border);border-radius:22px;
+  padding:clamp(22px,3vw,34px);margin-bottom:22px;box-shadow:var(--shadow);
+  opacity:0;transform:translateY(30px);transition:opacity .7s cubic-bezier(.22,1,.36,1),transform .7s cubic-bezier(.22,1,.36,1),border-color .3s}
+.role.on{opacity:1;transform:none}
+.role:hover{border-color:color-mix(in srgb,var(--rc,var(--a1)) 45%,var(--border))}
+.role::before{content:'';position:absolute;left:-30px;top:32px;width:14px;height:14px;border-radius:50%;
+  background:var(--bg);border:3px solid var(--rc,var(--a1))}
+.r-head{display:flex;justify-content:space-between;gap:14px;flex-wrap:wrap;align-items:baseline;margin-bottom:4px}
+.role h3{font-size:clamp(19px,2.4vw,24px);font-weight:700}
+.r-when{font-family:'Space Grotesk';font-weight:600;font-size:13px;color:var(--rc,var(--a1));letter-spacing:.08em;white-space:nowrap}
+.r-co{color:var(--rc,var(--a1));font-family:'Space Grotesk';font-weight:600;font-size:15px;margin-bottom:6px}
+.r-meta{display:flex;gap:8px;flex-wrap:wrap;margin:10px 0 16px}
+.r-meta span{font-size:11.5px;font-weight:500;padding:5px 12px;border-radius:999px;border:1px solid var(--border);color:var(--muted)}
+.role ul{list-style:none}
+.role li{padding:7px 0 7px 24px;position:relative;color:var(--text);opacity:.82;font-size:14.5px;border-bottom:1px solid var(--border-soft)}
+.role li:last-child{border-bottom:none}
+.role li::before{content:'→';position:absolute;left:0;color:var(--rc,var(--a1));font-size:12px;top:9px}
+.role li b{font-weight:600;opacity:1}
+
+/* grids */
+.grid2{display:grid;grid-template-columns:repeat(auto-fit,minmax(270px,1fr));gap:20px}
+.panel{background:var(--card);border:1px solid var(--border);border-radius:22px;padding:28px;box-shadow:var(--shadow)}
+.panel h3{font-size:13px;letter-spacing:.18em;text-transform:uppercase;margin-bottom:18px;display:flex;align-items:center;gap:10px;
+  background:linear-gradient(94deg,var(--a1),var(--a2));-webkit-background-clip:text;background-clip:text;color:transparent}
+.chips{display:flex;gap:8px;flex-wrap:wrap}
+.chips span{font-size:12.5px;font-weight:500;padding:7px 14px;border-radius:999px;border:1px solid var(--border);color:var(--text);opacity:.8;transition:border-color .25s,color .25s}
+.chips span:hover{border-color:var(--a1);color:var(--a1);opacity:1}
+.panel p.edu{color:var(--text);opacity:.85;font-size:14.5px;padding:8px 0;border-bottom:1px solid var(--border-soft)}
+.panel p.edu:last-child{border-bottom:none}
+.panel p.edu b{font-family:'Space Grotesk'}
+.panel p.edu small{display:block;color:var(--muted)}
+
+.cta{text-align:center;margin-top:80px;padding:clamp(30px,5vw,56px);border-radius:28px;
+  background:linear-gradient(160deg,color-mix(in srgb,var(--a1) 7%,transparent),color-mix(in srgb,var(--a2) 8%,transparent));
+  border:1px solid color-mix(in srgb,var(--a1) 22%,var(--border))}
+.cta h2{font-size:clamp(26px,4vw,40px);font-weight:700;letter-spacing:-.02em;margin-bottom:14px}
+.cta p{color:var(--muted);margin-bottom:28px}
+footer{border-top:1px solid var(--border-soft);padding:26px clamp(20px,5vw,64px);margin-top:60px;
+  display:flex;justify-content:space-between;gap:12px;flex-wrap:wrap;color:var(--muted);font-size:13px}
+@media(prefers-reduced-motion:reduce){*,*::before,*::after{animation:none!important;transition:none!important}.role{opacity:1;transform:none}}
+</style>
+</head>
+<body>
+<div class="bg-grid"></div>
+<div class="orb orb1"></div><div class="orb orb2"></div>
+
+<nav>
+  <a class="logo" href="index.html">BB<span>.</span></a>
+  <div class="nav-links">
+    <a href="index.html">Portfolio</a>
+    <a href="answers.html">The Q&amp;A</a>
+    <button id="themeToggle" aria-label="Toggle light and dark mode">
+      <svg class="sun" viewBox="0 0 24 24"><circle cx="12" cy="12" r="4.4"/><path d="M12 2.5v2.4M12 19.1v2.4M2.5 12h2.4M19.1 12h2.4M4.8 4.8l1.7 1.7M17.5 17.5l1.7 1.7M4.8 19.2l1.7-1.7M17.5 6.5l1.7-1.7"/></svg>
+      <svg class="moon" viewBox="0 0 24 24"><path d="M20.3 14.6A8.5 8.5 0 0 1 9.4 3.7a8.5 8.5 0 1 0 10.9 10.9z"/></svg>
+      <span class="t-label"></span>
+    </button>
+  </div>
+</nav>
+
+<main>
+  <div class="eyebrow">Resume — Brendan Biddell</div>
+  <h1>A decade of brands<br><span class="grad">people remember.</span></h1>
+  <p class="intro">Senior marketing leader known for scaling brands, building agile teams and delivering high-impact campaigns that drive demand and revenue — across hospitality, entertainment, tourism, finance and digital media, in Australia and Asia.</p>
+  <a class="btn btn-primary" href="Brendan-Biddell-Resume.pdf" target="_blank" rel="noopener">Download PDF ↓</a>
+  <a class="btn btn-ghost" href="mailto:brendanbiddell@gmail.com">brendanbiddell@gmail.com</a>
+
+  <div class="stats">
+    <div class="stat"><div class="num">+500%</div><div class="lbl">Youth visitation — Luna Park repositioning</div></div>
+    <div class="stat"><div class="num">+300%</div><div class="lbl">Revenue uplift — Midden at Sydney Opera House</div></div>
+    <div class="stat"><div class="num">+200%</div><div class="lbl">Over forecast — Village Roadshow Asia campaign</div></div>
+    <div class="stat"><div class="num">$5M</div><div class="lbl">Largest single marketing budget managed</div></div>
+    <div class="stat"><div class="num">2→7</div><div class="lbl">Marketing team scaled at Doltone House</div></div>
+  </div>
+
+  <h2 class="sec">Experience</h2>
+  <div class="timeline">
+
+    <div class="role" style="--rc:#5eead4">
+      <div class="r-head"><h3>Independent Consulting</h3><div class="r-when">2025 — NOW</div></div>
+      <div class="r-co">Marketing, Brand & Business Strategy</div>
+      <ul>
+        <li>Independent consulting projects across marketing, brand and business strategy while supporting a family member through a health-related matter</li>
+      </ul>
+    </div>
+
+    <div class="role" style="--rc:#34d399">
+      <div class="r-head"><h3>Head of Marketing — Leadership Team</h3><div class="r-when">2023 — 2025</div></div>
+      <div class="r-co">Doltone House</div>
+      <div class="r-meta"><span>Team of 7</span><span>$4M budget</span></div>
+      <ul>
+        <li>Spearheaded <b>Midden by Mark Olive at the Sydney Opera House</b> — 300% revenue increase; featured in Broadsheet, SBS Food and Gourmet Traveller</li>
+        <li>Increased event bookings by <b>20%</b> through multi-channel campaigns and performance optimisation</li>
+        <li>Built and led a cross-functional team across digital, creative, events and strategy; reduced campaign lead times by <b>25%</b></li>
+        <li>Led rollout of a new enterprise martech and eCommerce ecosystem</li>
+        <li>Formed strategic partnerships with Tourism Australia, Destination NSW and Sydney Opera House; delivered board-level ROI reporting</li>
+      </ul>
+    </div>
+
+    <div class="role" style="--rc:#a78bfa">
+      <div class="r-head"><h3>Marketing Consultant</h3><div class="r-when">2021 — 2023</div></div>
+      <div class="r-co">JOYY (BIGO) — Social Media Platform</div>
+      <div class="r-meta"><span>$2M budget</span><span>AU + SEA markets</span></div>
+      <ul>
+        <li>Developed localised go-to-market and content strategies across Australia and Southeast Asia</li>
+        <li>Led product localisation driving a <b>25% lift in user retention</b>; in-app events lifted engagement 25%</li>
+        <li>Delivered a <b>20% increase in new users</b> via hyper-targeted paid media across TikTok, YouTube and Instagram</li>
+      </ul>
+    </div>
+
+    <div class="role" style="--rc:#5ec8ff">
+      <div class="r-head"><h3>National Marketing Manager</h3><div class="r-when">2020 — 2021</div></div>
+      <div class="r-co">Meriton Suites</div>
+      <div class="r-meta"><span>Team of 4</span><span>$3M budget</span><span>18 properties</span></div>
+      <ul>
+        <li>Achieved <b>45% above-average occupancy during COVID</b> through messaging pivots and media strategy</li>
+        <li>Rebuilt the digital ecosystem — new website, dynamic pricing, CRO — cutting bounce by <b>40%</b> and lifting sales <b>10%</b></li>
+        <li>Introduced automated lifecycle campaigns; reported directly to executive leadership</li>
+      </ul>
+    </div>
+
+    <div class="role" style="--rc:#f472b6">
+      <div class="r-head"><h3>Innovation Marketing Manager</h3><div class="r-when">2019 — 2020</div></div>
+      <div class="r-co">News Corp</div>
+      <ul>
+        <li>Launched <b>In The Know!</b> — over 1 million hits in two weeks, 300% above forecast</li>
+        <li>Increased user engagement by <b>40%</b> through acquisition funnel optimisation</li>
+        <li>Managed cross-functional teams across product, editorial and media</li>
+      </ul>
+    </div>
+
+    <div class="role" style="--rc:#fbbf24">
+      <div class="r-head"><h3>Director of Marketing, Asia</h3><div class="r-when">2018 — 2019</div></div>
+      <div class="r-co">Village Roadshow — Lionsgate Entertainment World</div>
+      <div class="r-meta"><span>$5M budget</span><span>China / USA / SEA</span></div>
+      <ul>
+        <li>Led global GTM for the <b>world's first vertical theme park</b>, driving international media coverage</li>
+        <li>Delivered Village Roadshow's most successful campaign in Asia — <b>200% over forecast</b></li>
+        <li>Managed top-tier agencies (Leo Burnett) and a multinational sales & marketing team; secured long-term Chinese OTA and government partnerships</li>
+      </ul>
+    </div>
+
+    <div class="role" style="--rc:#ff7849">
+      <div class="r-head"><h3>Marketing Manager → Head of Marketing</h3><div class="r-when">2015 — 2018</div></div>
+      <div class="r-co">Luna Park Sydney</div>
+      <div class="r-meta"><span>Team of 6</span><span>$3M budget</span></div>
+      <ul>
+        <li>Repositioned Luna Park for 18–25s — <b>youth visitation up 500%</b></li>
+        <li>Created and scaled <b>Halloscream</b>, now Sydney's largest Halloween experience; featured on Channel 7 and Time Out</li>
+        <li>Integrated eCommerce, automation and social — <b>online sales up 300%</b></li>
+        <li>Launched Chinese-language marketing, growing inbound Chinese visitation <b>200%</b></li>
+      </ul>
+    </div>
+
+    <div class="role" style="--rc:#98a2b3">
+      <div class="r-head"><h3>Earlier Career</h3><div class="r-when">2008 — 2015</div></div>
+      <div class="r-co">FleetPlus · UTS</div>
+      <ul>
+        <li>Marketing Manager, FleetPlus (2010–15)</li>
+        <li>Exchange & Study Abroad Officer, University of Technology Sydney (2008–10)</li>
+      </ul>
+    </div>
+  </div>
+
+  <h2 class="sec">Capabilities & Education</h2>
+  <div class="grid2">
+    <div class="panel">
+      <h3>Strategic Leadership</h3>
+      <div class="chips"><span>Team building & mentoring</span><span>Full-funnel strategy</span><span>Go-to-market & rebranding</span><span>Agile ops & OKRs</span><span>Multinational marketing</span><span>Large budgets ($2M–$5M)</span><span>Tourism & gov partnerships</span><span>PR & media networking</span><span>Ticketed events 6k+</span><span>Loyalty programs</span></div>
+    </div>
+    <div class="panel">
+      <h3>Platforms & Performance</h3>
+      <div class="chips"><span>Google / Meta / TikTok Ads</span><span>WeChat & Douyin</span><span>HubSpot & Salesforce</span><span>Klaviyo & Campaign Monitor</span><span>Shopify & Webflow</span><span>GA4 & Looker Studio</span><span>SEMrush & GTM</span><span>Adobe CS & Figma</span><span>Midjourney & AI tools</span><span>Jira / Asana / Monday</span></div>
+    </div>
+    <div class="panel">
+      <h3>Education</h3>
+      <p class="edu"><b>Bachelor of Business</b><small>University of Technology Sydney</small></p>
+      <p class="edu"><b>Exchange Program</b><small>San Francisco State University</small></p>
+      <p class="edu"><b>Chinese Studies</b><small>Fudan University, Shanghai</small></p>
+    </div>
+    <div class="panel">
+      <h3>Recognition & Media</h3>
+      <p class="edu"><b>Midden by Mark Olive</b><small>Broadsheet, SBS Food, Gourmet Traveller</small></p>
+      <p class="edu"><b>Halloscream</b><small>Channel 7, Time Out — Sydney must-attend event</small></p>
+      <p class="edu"><b>Vivid Sydney activations</b><small>Destination NSW annual showcase</small></p>
+      <p class="edu"><b>Lionsgate campaign</b><small>Asia-Pacific Leisure Media profile</small></p>
+    </div>
+  </div>
+
+  <div class="cta">
+    <h2>The proof is in <span class="grad">the projects.</span></h2>
+    <p>Halloscream, Winterfest, Vivid Sydney, Lionsgate Entertainment World, Doltone House — with campaign videos.</p>
+    <a class="btn btn-primary" href="index.html">View portfolio →</a>
+    <a class="btn btn-ghost" href="answers.html">The Q&amp;A</a>
+  </div>
+</main>
+
+<footer>
+  <div>© 2026 Brendan Biddell · brendanbiddell@gmail.com · 0416 180 786</div>
+  <div>Brand &amp; Marketing Leadership</div>
+</footer>
+
+<script>
+const root=document.documentElement;
+root.dataset.theme=localStorage.getItem('theme')||'dark';
+document.getElementById('themeToggle').addEventListener('click',e=>{
+  const next=root.dataset.theme==='dark'?'light':'dark';
+  const apply=()=>{root.dataset.theme=next;localStorage.setItem('theme',next);};
+  if(!document.startViewTransition){apply();return;}
+  const x=e.clientX||innerWidth-40,y=e.clientY||30;
+  const r=Math.hypot(Math.max(x,innerWidth-x),Math.max(y,innerHeight-y));
+  document.startViewTransition(apply).ready.then(()=>{
+    root.animate({clipPath:[`circle(0px at ${x}px ${y}px)`,`circle(${r}px at ${x}px ${y}px)`]},
+      {duration:650,easing:'cubic-bezier(.4,0,.2,1)',pseudoElement:'::view-transition-new(root)'});
+  });
+});
+const io=new IntersectionObserver(es=>es.forEach(e=>{if(e.isIntersecting){e.target.classList.add('on');io.unobserve(e.target)}}),{threshold:.06});
+document.querySelectorAll('.role').forEach(el=>io.observe(el));
+</script>
+</body>
+</html>
